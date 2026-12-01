@@ -5,6 +5,6 @@ window.MUSIC_TRACKS = [
   { id: 'empurple', title: 'empurple', artist: '25時、ナイトコードで', src: '/music/empurple.m4a' },
   { id: 'jsg', title: 'jsg', artist: '25時、ナイトコードで', src: '/music/jsg.m4a' },
   { id: 'kndsix', title: '幸福刑', artist: '25時、ナイトコードで', src: '/music/kndsix.m4a' },
-  { id: 'lower', title: 'lower', artist: '25時、ナイトコードで', src: '/music/lower.m4a' },
+  { id: 'lower', title: 'lower', artist: '25時、ナイトコードで', src: '/music/lower.wav' },
   { id: 'nomad', title: 'nomad', artist: '25時、ナイトコードで', src: '/music/nomad.m4a' }
 ];
