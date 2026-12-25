@@ -3,15 +3,13 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // GitHub Raw 音乐文件代理
     if (
       url.pathname.startsWith("/music/") &&
       /\.(m4a|wav)$/i.test(url.pathname)
     ) {
       const fileName = url.pathname.split("/").pop();
 
-      // 防止路径注入
-      if (!fileName || fileName === "." || fileName === "..") {
+      if (!fileName || fileName.includes("..")) {
         return new Response("Bad Request", { status: 400 });
       }
 
@@ -20,7 +18,6 @@ export default {
 
       const headers = new Headers();
 
-      // 支持音频范围请求和缓存验证
       for (const name of [
         "Range",
         "If-Range",
@@ -39,16 +36,12 @@ export default {
         });
 
         const responseHeaders = new Headers(response.headers);
-        responseHeaders.set(
-          "Access-Control-Allow-Origin",
-          "*"
-        );
+        responseHeaders.set("Access-Control-Allow-Origin", "*");
 
         return new Response(
           request.method === "HEAD" ? null : response.body,
           {
             status: response.status,
-            statusText: response.statusText,
             headers: responseHeaders
           }
         );
@@ -59,7 +52,6 @@ export default {
       }
     }
 
-    // 其他静态资源正常交给 Cloudflare Assets
     return env.ASSETS.fetch(request);
   }
 };
