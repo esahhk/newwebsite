@@ -1,1 +1,7 @@
 music/lower.wav
+.git
+.git/**
+.github
+.github/**
+node_modules
+node_modules/**
