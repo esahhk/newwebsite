@@ -10,14 +10,6 @@
     "not_found_handling": "404-page",
     "run_worker_first": [
       "/music/*"
-    ],
-    "rules": [
-      {
-        "type": "exclude",
-        "globs": [
-          "music/lower.wav"
-        ]
-      }
     ]
   },
   "observability": {
